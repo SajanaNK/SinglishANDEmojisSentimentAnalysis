@@ -16,18 +16,22 @@
 % Flags a placeholder that still needs the real value filled in.
 \newcommand{\TBD}[1]{\textcolor{red}{\textbf{[TBD: #1]}}}
 
+% uomthesis.cls sets colorlinks=true but never sets linkcolor, so hyperref
+% defaults ToC/cross-reference links to red. Override to black for print.
+\hypersetup{linkcolor=black}
+
 \begin{document}
 
 \title{Sentiment Analysis of Code-Mixed Singlish (Sinhala-English) Reviews with Emoji Fusion NLP Approach}
 \student{268245C}{K. M. Sajana Karunanayake}
-\degree{\TBD{exact degree name}}
-\department{\TBD{Department name}}
+\degree{{MSc in Computer Science}}
+\department{{Engineering Departement}}
 \type{Dissertation}
-\degreemonth{\TBD{Month}}
+\degreemonth{January}
 \degreeyear{2026}
 \faculty{\TBD{Faculty name}}
 \keywords{Singlish, Code-mixed sentiment analysis, Emoji embeddings, XLM-RoBERTa, Multimodal fusion}
-\supervisorName{\TBD{Supervisor name}}
+\supervisorName{{Dr.\ Indika Perera}}
 
 \maketitle
 
@@ -35,28 +39,28 @@
 \TBD{Acknowledgement text.}
 
 \begin{abstractpage}
-\TBD{250--300 word abstract -- write last.}
+    \TBD{250--300 word abstract -- write last.}
 \end{abstractpage}
 
 \begin{ToC}
     \makeatletter
-        \@starttoc{toc}
+    \@starttoc{toc}
     \makeatother
 \end{ToC}
 
 \iffigures
     \begin{LoF}
         \makeatletter
-            \@starttoc{lof}
+        \@starttoc{lof}
         \makeatother
     \end{LoF}
 \fi
 
 \iftables
     \begin{LoT}
-    \makeatletter
+        \makeatletter
         \@starttoc{lot}
-    \makeatother
+        \makeatother
     \end{LoT}
 \fi
 
@@ -66,63 +70,9 @@
 
 \startContent
 
-%=========================================================
-\chapter{Introduction}
-\label{ch:intro}
-
-\section{Background}
-\label{sec:intro:background}
-
-\section{Research Problem}
-\label{sec:intro:problem}
-
-\section{Research Objectives}
-\label{sec:intro:objectives}
-
-%=========================================================
-\chapter{Literature Survey}
-\label{ch:litrev}
-
-\section{Code-Mixed and Low-Resource Sentiment Analysis}
-\label{sec:lit:codemixed}
-
-\section{Multilingual Transformer Encoders}
-\label{sec:lit:transformers}
-
-\section{Emoji Representation and Sentiment}
-\label{sec:lit:emoji}
-
-\section{Multimodal Text-Emoji Fusion}
-\label{sec:lit:fusion}
-
-\section{Summary and Research Gap}
-\label{sec:lit:gap}
-
-%=========================================================
-\chapter{Methodology}
-\label{ch:method}
-\uomnote{Partial chapter -- drafting in progress.}
-
-\section{Overview}
-\label{sec:method:overview}
-
-\section{Data Collection and Resources}
-\label{sec:method:data}
-
-\section{Model Architecture}
-\label{sec:method:arch}
-
-\subsection{Text Stream}
-\label{sec:method:arch:text}
-
-\subsection{Emoji Stream}
-\label{sec:method:arch:emoji}
-
-\subsection{Gated Fusion Layer}
-\label{sec:method:arch:fusion}
-
-\section{Evaluation Plan}
-\label{sec:method:eval}
+\input{introduction/introduction}
+\input{literature_survey/literature_survey}
+\input{methodology/methodology}
 
 \begin{references}
     \bibliography{references}

@@ -1,0 +1,65 @@
+%=========================================================
+\chapter{Literature Survey}
+\label{ch:litrev}
+
+\section{Code-Mixed and Low-Resource Sentiment Analysis}
+\label{sec:lit:codemixed}
+
+SemEval-2020 \citep{patwa2020semeval} showed one of the first large benchmarks
+for code-mixed sentiment analysis, releasing 20,000 Hinglish and 18,789
+Spanglish tweets annotated with sentence-level sentiment and word-level
+language tags. The best-performing system managed to reach a weighted F1-score
+of 75.0\% on Hinglish using XLM-R with adversarial training, and across both
+language pairs pre-trained transformers consistently outperformed classical ML
+baselines, an early signal that transformer-based approaches are the right
+direction for code-mixed sentiment. But the shared task discarded emojis and
+emoticons entirely, evaluated only Hinglish and Spanglish (leaving South Asian
+pairs like Singlish untested), and drew data exclusively from Twitter. None of
+the 89 submitted systems touched e-commerce or app-store text.
+
+Chakravarthi et al. \citep{chakravarthi2020corpus} managed to set the first
+gold standard sentiment annotated dataset for code-mixed Tamil-English text
+typed in Roman script. The authors managed to scrape 184,573 comments from
+YouTube movie trailers. With 11 native Tamil volunteers they managed to
+annotate the corpus using a sentence-level schema into Positive (10,559 /
+67\%), Negative (2,037 / 13\%), Mixed Feelings (1,801 / 11.4\%), Neutral (850 /
+5.4\%), and Other Language (497 / 3.2\%) categories. They benchmarked and
+evaluated 10 algorithms from TF-IDF to NN architectures. As for the results,
+standard algorithms struggled on unadapted code-mixed text, showing that
+conventional models failed to grasp code-mixed languages. The best-performing
+models were classical models using TF-IDF n-grams: Logistic Regression and
+Random Forest both achieved the highest weighted F1-score average of 0.65.
+However, their pre-processing pipeline removed emoticons and applied language
+filtering and sentence-length filtering. They only collected YouTube comments
+from movie trailers, resulting in 67\% of the comments being positive, which
+was a domain and polarity bias issue. They also only tested an out-of-the-box
+multilingual BERT without fine-tuning strategies tailored to the code-mixed
+Roman-script tokens, leaving a clear gap for modern architectures like
+XLM-RoBERTa.
+
+% - chakravarthi2021findings (Dravidian-CodeMix 2021, extends to Malayalam/Kannada)
+% - puranik2021iiitt (directly engages transliterate-vs-translate — worth more detail since it speaks to your Gap 3 argument)
+% - rayala2023sentiment (Telugu-English, κ=0.83 — useful IAA precedent to cite alongside your own O1 annotation plan)
+
+\section{Multilingual Transformer Encoders}
+\label{sec:lit:transformers}
+
+% - nazir2026sentiment (158 studies reviewed)
+% - aliyu2024sentiment (56 studies, IEEE Access)
+
+\section{Emoji Representation and Sentiment}
+\label{sec:lit:emoji}
+
+% - uthpala2024sinhala (YouTube, classical ML)
+% - ranasinghe2024sold (SOLD — not sentiment, but shows Sinhala social-media annotation is feasible at scale: 10K tweets, 10 annotators)
+% - galwatta2026salangabhava (SalAngaBhava — Daraz.lk)
+% - rizvi2025enhancing (banking domain)
+% - desilva2019survey (ties it together — the landscape survey)
+
+\section{Multimodal Text-Emoji Fusion}
+\label{sec:lit:fusion}
+
+% - martens2017emotion (shows app reviews specifically are an emotionally rich data source worth mining — justifies your app-store data source choice even though this paper isn't Sinhala-specific)
+
+\section{Summary and Research Gap}
+\label{sec:lit:gap}

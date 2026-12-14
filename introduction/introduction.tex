@@ -1,0 +1,113 @@
+%=========================================================
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Background}
+\label{sec:intro:background}
+
+With the explosion of social media and e-commerce in Sri Lanka, we found that
+product and vendor growth is increasingly measured by reviews of their
+services. With a simple set of words we can tell if the product is good, if it
+is worth the amount, or whether we should keep doing business with the vendor.
+On most local platforms that allow users to give their opinion on products,
+they can do so in Sinhala, English (mainly), or Singlish (a mix of Sinhala and
+English) \citep{uthpala2024sinhala}. Nowadays Singlish has become more popular
+with users because of its ease of use, and because expressions that would
+normally need two languages can be expressed through just one. Using these
+comments and reviews, product vendors can analyse them and apply the results to
+grow their businesses and check their reputation, or platforms can use them to
+improve their algorithms. This analysis is called sentiment analysis.
+
+This is a hard problem to solve. Code-switching, informal spelling, and
+morphological variation make standard monolingual NLP tools struggle
+\citep{chakravarthi2020corpus}. These struggles are only for the text, but
+reviews and comments are not just text. In fact, studies report that around
+90\% of social media users also use emojis in their posts
+\citep{Manganari2021}. An emoji is a small digital picture or icon that can be
+used on its own or alongside text to express emotions, ideas, objects, or tone.
+When combined with text, emojis can carry different sentiment or sarcasm cues
+within the phrase \citep{barbieri2017are,novak2015sentiment}. This makes emojis
+important for sentiment analysis and for drawing conclusions from a phrase. But
+most researchers or stakeholders ignore them.
+
+At present, multilingual transformers like XLM-R
+\citep{conneau2020unsupervised} and emoji embeddings
+\citep{eisner2016emoji2vec} make it technically feasible to fuse text and emoji
+signals, opening a new pathway for research.
+
+However even with all of these, existing work on Singlish sentiment analysis
+has not combined these two signals.
+
+\section{Research Problem}
+\label{sec:intro:problem}
+
+\subsection{Gap 1: Emoji Signal is Discarded Almost Universally}
+\label{sec:intro:problem:gap1}
+
+In every single Singlish/Sinhala-adjacent sentiment study, researchers have
+stripped emojis during the pre-processing stage \citep{uthpala2024sinhala}
+(YouTube), \citep{chakravarthi2020corpus} (Tamil-English analog),
+\citep{galwatta2026salangabhava} (SalAngaBhava, Daraz.lk),
+\citep{rizvi2025enhancing} (banking). This provides evidence across multiple
+domains that this is not just one dataset's oversight but a consistent pattern.
+
+\subsection{Gap 2: No Cross-Modal Fusion Exists for Sinhala-English Specifically}
+\label{sec:intro:problem:gap2}
+
+Fusion architectures do exist (\citep{singh2024predicting}/SENTIMOJI for
+Hindi-English, \citep{jiang2022crossmodality}/CMGA for English video,
+\citep{tang2024emfsa}/EMFSA for monolingual English) but none target
+Sinhala-English, and the Sinhala-specific work that does exist
+(\citep{rizvi2025enhancing,uthpala2024sinhala}) uses either classical ML or
+plain fine-tuned XLM-R without any emoji-fusion layer. The architecture exists
+elsewhere, but it has not been adapted to this context.
+
+\subsection{Gap 3: No Dataset Retains Both Emoji and Native Singlish in an E-Commerce/App Context}
+\label{sec:intro:problem:gap3}
+
+SalAngaBhava \citep{galwatta2026salangabhava} shows that Daraz.lk sentiment
+data can be built, but it (a) strips emojis and (b) transliterates Romanized
+Singlish to Sinhala script rather than keeping the code-mixed form. Rizvi's
+work \citep{rizvi2025enhancing} keeps Singlish, but is in the banking domain
+and is still emoji-free. So no existing dataset has all three properties
+(emoji-retaining, native Singlish, and e-commerce/app-store) at once.
+
+In conclusion, the gap is not just sentiment analysis for Singlish, and not
+just emoji fusion with Singlish -- it is that nobody has combined all three at
+the intersection this project targets.
+
+\section{Research Objectives}
+\label{sec:intro:objectives}
+
+\subsection{1. Dataset Construction}
+
+First, identify dataset sources, harvest them, and annotate a Singlish review
+corpus from sources such as Daraz.lk, Facebook Marketplace, or other app
+stores, that explicitly retains inline Unicode emojis and keeps the native
+Romanized Singlish form (no transliteration to Sinhala script, unlike
+SalAngaBhava \citep{galwatta2026salangabhava}). Each review will be labelled
+with one overall sentiment class Positive, Negative, or Neutral by two
+independent native/fluent Singlish-speaking annotators following a shared
+annotation guideline. Inter-annotator agreement will be measured using Cohen's
+Kappa, with the resulting score reported against the standard interpretation
+scale.
+
+\subsection{2. Representation Learning}
+
+Extract the contextual text representations via fine-tuned XLM-RoBERTa
+\citep{conneau2020unsupervised}, and emoji representations via
+\texttt{emoji2vec}/multi-label emoji embeddings
+\citep{eisner2016emoji2vec,singh2024predicting}.
+
+\subsection{3. Fusion Architecture}
+
+Design and evaluate a cross-modal fusion layer (gated fusion vs.
+cross-attention, following the CMGA \citep{jiang2022crossmodality}/EMFSA
+\citep{tang2024emfsa} precedent) adapted specifically to Sinhala-English text
+and emoji.
+
+\subsection{4. Empirical Evaluation}
+
+Benchmark the fused model against text-only XLM-R and classical ML baselines
+(accuracy, macro-F1, per-class metrics).
+
