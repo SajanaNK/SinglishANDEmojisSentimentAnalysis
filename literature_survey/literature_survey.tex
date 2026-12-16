@@ -37,12 +37,166 @@ multilingual BERT without fine-tuning strategies tailored to the code-mixed
 Roman-script tokens, leaving a clear gap for modern architectures like
 XLM-RoBERTa.
 
-% - chakravarthi2021findings (Dravidian-CodeMix 2021, extends to Malayalam/Kannada)
-% - puranik2021iiitt (directly engages transliterate-vs-translate — worth more detail since it speaks to your Gap 3 argument)
-% - rayala2023sentiment (Telugu-English, κ=0.83 — useful IAA precedent to cite alongside your own O1 annotation plan)
+Chakravarthi et al. \citep{chakravarthi2021findings} extended this with a
+shared task that released gold-standard YouTube comment datasets for three
+code-mixed language pairs typed in Romanized and native scripts:
+\begin{itemize}
+      \item Tamil-English: 44,020 comments / 52,750 sentences (513,311 words)
+      \item Malayalam-English: 19,616 comments / 24,014 sentences (224,207 words)
+      \item Kannada-English: 7,671 comments / 8,472 sentences (65,002 words)
+\end{itemize}
+
+This time they were annotated by a minimum of three native annotators into five
+classes: Positive, Negative, Neutral state, Mixed Feelings, and Not in intended
+language. They were evaluated by system ranking based on the weighted average
+F1-score across all five classes. The top benchmark performances across tracks
+were:
+\begin{itemize}
+      \item Malayalam-English: Team ZYBank-AI achieved the highest overall score with a
+            weighted F1-score of 0.804 (0.80 Precision, 0.81 Recall) using XLM-RoBERTa
+            fine-tuned in a two-stage pipeline.
+      \item Tamil-English: Team CIA\_NITT ranked 1st with a weighted F1-score of 0.711
+            (0.71 Precision, 0.71 Recall) using a fine-tuned Paraphrase XLM-RoBERTa model.
+      \item Kannada-English: Team SSNCSE\_NLP achieved the highest score with a weighted
+            F1-score of 0.630 using TF-IDF feature vectors paired with classical ML
+            classifiers (Logistic Regression/SVM).
+      \item Dominance of XLM-RoBERTa: Across all tracks, models leveraging pre-trained
+            XLM-RoBERTa embeddings paired with self-attention sublayers or ensemble modules
+            substantially outperformed standard RNNs, LSTMs, and unadapted mBERT models.
+\end{itemize}
+
+As for the class balance impact, all three datasets exhibited a heavy positive
+class skew of 56.5\% in Tamil, 40.3\% in Malayalam, and 45.9\% in Kannada. As a
+result, models performed strongest on positive sentiment while struggling on
+minority classes. Again, the datasets process raw text comments without
+incorporating inline emojis or emoticons, discarding non-verbal sentiment
+indicators commonly found in social media posts. Also, gathering data
+exclusively from YouTube movie trailer comments created a substantial positive
+sentiment bias, which does not reflect the broader sentiment distributions
+found in e-commerce product feedback such as Daraz.lk or mobile app store
+reviews. Also, none of the 54 submitted systems managed to incorporate
+multimodal feature fusion, leaving cross-modal interaction between text and
+visual markers unexamined.
+
+Puranik et al. \citep{puranik2021iiitt} introduced a shared task that evaluated
+sentiment classification across noisy YouTube comments in three Dravidian
+languages across five sentiment classes: Positive, Negative, Neutral/Unknown
+state, Mixed feelings, and Not in intended language. As for the comments they
+used:
+
+\begin{itemize}
+      \item Kannada - 7,673 comments
+      \item Tamil - 44,023 comments
+      \item Malayalam - 19,619 comments
+\end{itemize}
+
+For the dataset testing:
+\begin{itemize}
+      \item TRA: Original code-mixed training dataset (Romanised + native script)
+      \item TRAI: Native script transliterations (using AI4Bharat's
+            IndianNLP-Transliteration tool) combined with TRA.
+      \item TRAA: English translations of the transliterated text (using IndicTrans)
+            combined with TRA
+      \item Merged: Full combination of all three datasets (TRA + TRAI + TRAA)
+\end{itemize}
+
+The model architectures evaluated were ULMFiT against a fine-tuned BERT +
+BiLSTM architecture. As for the results, Team IIITT achieved top competition
+placements across all three language tracks using fine-tuned ULMFiT models: the
+Tamil track ranked 4th place with a weighted F1-score of 0.658 (using ULMFiT
+trained on TRAI), the Kannada track ranked 5th place with 0.639 (trained on
+TRA), and the Malayalam track ranked 10th place with a weighted score of 0.706
+(trained on TRAI). ULMFiT consistently outperformed BERT + BiLSTM across almost
+all datasets. This is because of ULMFiT's discriminative fine-tuning and
+gradual unfreezing, which prevented catastrophic forgetting. As for
+transliteration boosting model understanding, converting the Romanised
+Dravidian text back to native scripts (TRAI) provided the highest F1-scores for
+Tamil (0.658 vs 0.636 on TRA) and Malayalam (0.706 vs 0.699 on TRA), because
+pre-trained multilingual encoders understand native scripts more effectively.
+As for the gaps, transliteration errors on the embedded English words were
+present because automated transliteration tools converted embedded English
+words into Dravidian scripts, creating artificial non-words that degraded model
+comprehension. Non-verbal affective symbols, emojis and emoticons were not
+incorporated into feature representation, missing crucial sentiment cues. Also,
+translation quality hit a bottleneck because machine translation models
+struggled to preserve underlying sentiment polarity when translating informal,
+noisy code-mixed English comments into English. Heavy class imbalance also
+caused substantial variance in per-class precision and recall.
+
+Rayala et al. \citep{rayala2023sentiment} did a sentiment analysis on
+code-mixed Telugu-English data leveraging syllable and word embeddings. For
+that, the authors scraped 34,000 code-mixed Telugu-English reviews across seven
+categories: Movies, Sports, Product Reviews, Education, Beauty-Skincare,
+Spiritual, and Mythology, sourced from platforms such as YouTube, Twitter,
+Telegram, and WhatsApp. The dataset was manually annotated by 6 native
+bilingual speakers into Positive, Negative, and Neutral polarities, achieving a
+high inter-annotator agreement (Cohen's $\kappa = 0.8297$). To resolve informal
+transliteration variants and prolonged vowels, the authors implemented Phonetic
+Levenshtein Distance based on vowel-prefix matching alongside SymSpell for
+English typo corrections. Words were segmented into vowel-terminated syllables
+using a rule-based phonetic splitter. Syllable sequences were fed into a
+Skipgram model to generate continuous 300-dimensional SAWE vectors. SAWE
+features and pre-trained Word2Vec/FastText vectors were processed in parallel
+through a two-level Bi-LSTM / Bi-GRU network, concatenated via an aggregation
+layer, and classified via a Softmax output layer. As for key findings, fusing
+syllable-aware word embeddings with standard word embeddings achieved
+substantial accuracy gains over using either modality alone. On the benchmark
+IIIT-H CMTE dataset, the SAWE + WE + Bi-LSTM model achieved 81.73\% accuracy
+and an 81.51\% overall F1-score. Adding 1-PLD phonetic normalization boosted
+performance further to 81.88\% accuracy and an 81.69\% overall F1-score. The
+proposed dual-stream model outperformed state-of-the-art classical ML baselines
+and deep learning classifiers by 2--5\% accuracy and 3--7\% in F1-score across
+evaluation datasets. SAWE successfully generated meaningful subword vectors for
+out-of-vocabulary words by computing centroid representations from constituent
+syllable vectors. As for gaps, the syllable extraction algorithm relies
+strictly on the phonetic property of Dravidian languages where syllables
+naturally terminate in vowel sounds. This restricts its direct generalizability
+to non-agglutinative scripts or different language families. Text
+pre-processing systematically stripped emoticons, special symbols, and inline
+Unicode emojis, discarding critical visual affective markers that modify
+customer sentiment. The model relies on static Skipgram embeddings and
+recurrent neural layers rather than pre-trained multilingual transformer
+encoders or gated cross-modal attention mechanisms.
 
 \section{Multilingual Transformer Encoders}
 \label{sec:lit:transformers}
+
+Nazir-2026 \cite{nazir2026sentiment} fallowing the Kitchenham's SLR guidlines,
+Authors screened over 530 candidate publications and selected 158 High quality
+studies across major databases like IEEE Xplore, ScienceDirect, ACM, Springer,
+Google Scholor. The survey categorized research across four core technical
+approaches like ML, Word embeddings, Graph based networks and Zero shot
+learning paired with2 model paradigms (Non Pre trained ML/DL vs Pre trained
+Transformers and LLMs). Authors systemically evaluates data collection sources,
+language pair distributions, Preprocessing workflows feature extraction
+techniques and evaluation metrics for Sentiment analysis for code mixed low
+resource languages. In the studies they managed to find, Pre trained
+multilingual transformer architectures like mBert, XLM-R, RoBERTa consistently
+managed ot outperform classical ML classifiers like SVM, Naive Bayes, Logistic
+Regression and non pre trained neural networks like CNNs, BiLSTMs in handling
+noisy code. Authors found out social media platforms like Youtube, Twitter,
+Facebook, Whatsapp account for the vast majority of datasets. Hindi-English is
+by far the most studied code mixed language pair fallowed by Bengali-English,
+Malayalam English and Tamil-English. Also due to severe labeled data scarcity
+in low resource domains, zero-shot cross lingual transfer and multi tasking
+learning are rapidly becoming standard solutions. As for the Critical pre
+processing bottlenecks handling informal orthography, Phonetic transliteration,
+variation, load words, and intra sentential language switches remains the
+primary hurdle for sub word tokenizers. As for the gaps that managed to find
+out, They Also strips down emojis and visual markers in the pre processing
+stages across the survey. Standard pre processing pipelines routinely treat
+emojis and non alphanumeric symbols as noise to be removed during text
+cleaning. Another one is Singlish and E-Commerce domains were underrepresented
+across the survey. While south asian languages like Hindi and Tamil receive
+significant coverage, Sinhala - Englishremains severely under studied.
+Furthermore most corpora are gathered from Youtube or twitter leaving
+e-commerce product feedback and mobile app store reviews largely unexamined.
+The survey notes that while zero shot and graph based models have advanced text
+only processing, cross-modal architectures fusing text representations with
+dense emoji embeddings (emoji2vec) remains rare in low resource code mixed
+research. Fine tuning massive multilingual transformers incurs high
+computational costs and suffers performance degradation when transferred across
+different operational domains like social media to commercial reviews.
 
 % - nazir2026sentiment (158 studies reviewed)
 % - aliyu2024sentiment (56 studies, IEEE Access)
